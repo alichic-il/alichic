@@ -1,181 +1,180 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ali Chic ✨ | מציאות ומותגים מוסתרים לבנות</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #fdf8fa; --card-bg: #ffffff; --primary: #e85d88; --primary-dark: #c9446e;
-            --primary-light: #ffe8f0; --text: #2b2628; --text-muted: #7a6f73;
-            --border: #f0dfe5; --whatsapp: #25D366; --gchat: #00AC47;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Heebo', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 90px; }
-        .coupon-bar {
-            background: var(--primary); color: #fff; text-align: center; padding: 9px 15px;
-            font-size: 0.9rem; font-weight: 600; display: flex; justify-content: center;
-            align-items: center; gap: 10px; flex-wrap: wrap;
-        }
-        .coupon-copy-btn {
-            background: #fff; color: var(--primary); border: none; padding: 3px 10px;
-            border-radius: 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-        }
-        .admin-top-bar {
-            background: #2b2628; color: #fff; padding: 12px 15px; display: none;
-            justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;
-            border-bottom: 3px solid var(--primary);
-        }
-        .admin-top-bar input { padding: 6px 10px; border-radius: 8px; border: none; font-size: 0.85rem; }
-        .admin-top-bar button { padding: 6px 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
-        header {
-            background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 100%);
-            text-align: center; padding: 32px 20px; border-bottom: 1px solid var(--border);
-        }
-        header h1 { font-size: 2.5rem; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; }
-        header p { color: var(--text-muted); margin-top: 6px; font-size: 1.05rem; }
-        .header-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .header-pill {
-            background: #fff; color: var(--text); border: 1.5px solid var(--border);
-            padding: 7px 16px; border-radius: 25px; text-decoration: none; font-size: 0.9rem;
-            font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
-        }
-        .header-pill:hover, .header-pill.active { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
-        .filters-container { max-width: 1120px; margin: 20px auto; padding: 0 15px; display: flex; flex-direction: column; gap: 12px; }
-        .filter-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
-        .filter-label { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); margin-left: 4px; }
-        button.filter-btn {
-            background: #fff; border: 1.5px solid var(--border); color: var(--text);
-            padding: 7px 15px; border-radius: 25px; cursor: pointer; font-size: 0.92rem; font-weight: 500; transition: all 0.2s;
-        }
-        button.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-        button.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(232, 93, 136, 0.25); }
-        .replica-notice {
-            max-width: 850px; margin: 5px auto; background: #fff4f8; border: 1.5px dashed var(--primary);
-            border-radius: 14px; padding: 14px 18px; text-align: center; font-size: 0.92rem; color: #5c3a46; line-height: 1.5; display: none;
-        }
-        .search-box { max-width: 420px; margin: 4px auto 0; width: 100%; }
-        .search-box input { width: 100%; padding: 10px 18px; border-radius: 25px; border: 1.5px solid var(--border); font-size: 0.95rem; outline: none; }
-        .search-box input:focus { border-color: var(--primary); }
-        .products-grid { max-width: 1120px; margin: 22px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        .product-card { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
-        .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,0.06); }
-        .product-img-wrap { position: relative; width: 100%; padding-top: 105%; background: #f9f3f5; cursor: pointer; }
-        .product-img-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-        .badge-sub { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.93); color: var(--primary); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); z-index: 2; }
-        .fav-btn { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.95); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12); z-index: 2; }
-        .more-photos-tag { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.75rem; padding: 3px 9px; border-radius: 10px; }
-        .product-info { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-        .product-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
-        .product-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; line-height: 1.35; cursor: pointer; }
-        .product-price { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px; }
-        .card-actions { display: flex; flex-direction: column; gap: 8px; }
-        .buy-btn { display: block; text-align: center; background: var(--primary); color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; }
-        .buy-btn:hover { background: var(--primary-dark); }
-        .share-row { display: flex; gap: 6px; }
-        .share-btn { flex: 1; border: 1px solid var(--border); background: #fafafa; color: var(--text); padding: 6px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; }
-        .admin-card-controls { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--primary); display: flex; flex-direction: column; gap: 6px; }
-        .admin-upload-label { background: #fff0f5; color: var(--primary-dark); border: 1px solid var(--primary); padding: 6px; border-radius: 8px; text-align: center; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-        .admin-del-btn { background: #ffe5e8; color: #c92a3e; border: 1px solid #f5b8c0; padding: 6px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-        footer { max-width: 900px; margin: 40px auto 10px; padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
-        .admin-trigger { margin-top: 12px; background: none; border: none; color: #9e8c92; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
-        .modal-box { background: #fff; border-radius: 18px; max-width: 480px; width: 100%; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; }
-        .modal-close { position: absolute; top: 12px; left: 15px; background: #f2f2f2; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
-        .gallery-main-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #f9f3f5; margin-top: 15px; }
-        .gallery-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 5px; }
-        .gallery-thumbs img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
-        .gallery-thumbs img.active { border-color: var(--primary); }
-        .chat-fab { position: fixed; bottom: 20px; left: 20px; background: var(--primary); color: #fff; border: none; padding: 12px 18px; border-radius: 30px; font-size: 0.95rem; font-weight: 700; box-shadow: 0 6px 18px rgba(232, 93, 136, 0.4); cursor: pointer; z-index: 900; }
-        .chat-window { position: fixed; bottom: 80px; left: 20px; width: 340px; max-width: calc(100vw - 40px); background: #fff; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.15); border: 1px solid var(--border); display: none; flex-direction: column; overflow: hidden; z-index: 950; }
-        .chat-header { background: var(--primary); color: #fff; padding: 12px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-        .chat-messages { padding: 14px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #fdf9fb; font-size: 0.9rem; }
-        .msg-bot { background: #fff; border: 1px solid var(--border); padding: 10px 12px; border-radius: 14px 14px 4px 14px; align-self: flex-start; max-width: 88%; line-height: 1.4; }
-        .msg-user { background: var(--primary-light); color: var(--text); padding: 9px 12px; border-radius: 14px 14px 14px 4px; align-self: flex-end; max-width: 85%; }
-        .chat-product-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; margin-top: 6px; display: flex; gap: 8px; align-items: center; }
-        .chat-product-card img { width: 50px; height: 50px; border-radius: 6px; object-fit: cover; }
-        .chat-input-row { display: flex; border-top: 1px solid var(--border); padding: 8px; background: #fff; }
-        .chat-input-row input { flex: 1; border: none; outline: none; padding: 6px 10px; font-size: 0.9rem; }
-        .chat-input-row button { background: var(--primary); color: #fff; border: none; padding: 6px 14px; border-radius: 14px; font-weight: 600; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Chic ✨ | מציאות ומותגים מוסתרים לבנות</title>
+<style>
+:root{--bg:#fdf8fa;--card-bg:#fff;--primary:#e85d88;--primary-dark:#c9446e;--primary-light:#ffe8f0;--text:#2b2628;--text-muted:#7a6f73;--border:#f0dfe5}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:90px}
+.coupon-bar{background:var(--primary);color:#fff;text-align:center;padding:9px 15px;font-size:.9rem;font-weight:600;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.coupon-copy-btn{background:#fff;color:var(--primary);border:none;padding:3px 10px;border-radius:12px;font-size:.8rem;font-weight:700;cursor:pointer}
+.admin-top-bar{background:#2b2628;color:#fff;padding:12px 15px;display:none;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:3px solid var(--primary)}
+.admin-top-bar input{padding:6px 10px;border-radius:8px;border:none;font-size:.85rem}
+.admin-top-bar button{padding:6px 12px;border-radius:8px;border:none;font-weight:700;cursor:pointer;font-size:.85rem}
+header{background:linear-gradient(135deg,#fff0f5 0%,#ffe0eb 100%);text-align:center;padding:32px 20px;border-bottom:1px solid var(--border)}
+header h1{font-size:2.5rem;font-weight:800;color:var(--primary)}
+header p{color:var(--text-muted);margin-top:6px;font-size:1.05rem}
+.header-actions{margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.header-pill{background:#fff;color:var(--text);border:1.5px solid var(--border);padding:7px 16px;border-radius:25px;text-decoration:none;font-size:.9rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.header-pill:hover,.header-pill.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.filters-container{max-width:1120px;margin:20px auto;padding:0 15px;display:flex;flex-direction:column;gap:12px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.filter-label{font-size:.88rem;font-weight:600;color:var(--text-muted);margin-left:4px}
+button.filter-btn{background:#fff;border:1.5px solid var(--border);color:var(--text);padding:7px 15px;border-radius:25px;cursor:pointer;font-size:.92rem;font-weight:500}
+button.filter-btn:hover{border-color:var(--primary);color:var(--primary)}
+button.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.replica-notice{max-width:850px;margin:5px auto;background:#fff4f8;border:1.5px dashed var(--primary);border-radius:14px;padding:14px 18px;text-align:center;font-size:.92rem;color:#5c3a46;line-height:1.5;display:none}
+.search-box{max-width:420px;margin:4px auto 0;width:100%}
+.search-box input{width:100%;padding:10px 18px;border-radius:25px;border:1.5px solid var(--border);font-size:.95rem;outline:none}
+.products-grid{max-width:1120px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.product-card{background:var(--card-bg);border-radius:16px;overflow:hidden;border:1px solid var(--border);display:flex;flex-direction:column;position:relative}
+.product-img-wrap{position:relative;width:100%;padding-top:105%;background:#f9f3f5;cursor:pointer}
+.product-img-wrap img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.badge-sub{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.93);color:var(--primary);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:12px;z-index:2}
+.fav-btn{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.95);border:none;width:36px;height:36px;border-radius:50%;font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}
+.more-photos-tag{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:10px}
+.product-info{padding:14px;display:flex;flex-direction:column;flex-grow:1;justify-content:space-between}
+.product-meta{font-size:.78rem;color:var(--text-muted);margin-bottom:4px}
+.product-title{font-size:1.05rem;font-weight:700;margin-bottom:6px;line-height:1.35;cursor:pointer}
+.product-price{font-size:.92rem;font-weight:700;color:var(--primary-dark);margin-bottom:12px}
+.card-actions{display:flex;flex-direction:column;gap:8px}
+.buy-btn{display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;padding:10px;border-radius:10px;font-weight:600;font-size:.95rem}
+.share-row{display:flex;gap:6px}
+.share-btn{flex:1;border:1px solid var(--border);background:#fafafa;color:var(--text);padding:6px;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+.admin-card-controls{margin-top:10px;padding-top:10px;border-top:1px dashed var(--primary);display:flex;flex-direction:column;gap:6px}
+.admin-upload-label{background:#fff0f5;color:var(--primary-dark);border:1px solid var(--primary);padding:6px;border-radius:8px;text-align:center;font-size:.8rem;font-weight:700;cursor:pointer}
+.admin-del-btn{background:#ffe5e8;color:#c92a3e;border:1px solid #f5b8c0;padding:6px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer}
+footer{max-width:900px;margin:40px auto 10px;padding:20px;text-align:center;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border)}
+.admin-trigger{margin-top:12px;background:none;border:none;color:#9e8c92;font-size:.85rem;cursor:pointer;text-decoration:underline}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);display:none;justify-content:center;align-items:center;z-index:1000;padding:15px}
+.modal-box{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:20px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:12px;left:15px;background:#f2f2f2;border:none;width:32px;height:32px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.gallery-main-img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;background:#f9f3f5;margin-top:15px}
+.gallery-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:5px}
+.gallery-thumbs img{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.chat-fab{position:fixed;bottom:20px;left:20px;background:var(--primary);color:#fff;border:none;padding:12px 18px;border-radius:30px;font-size:.95rem;font-weight:700;box-shadow:0 6px 18px rgba(232,93,136,.4);cursor:pointer;z-index:900}
+.chat-window{position:fixed;bottom:80px;left:20px;width:340px;max-width:calc(100vw - 40px);background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.15);border:1px solid var(--border);display:none;flex-direction:column;overflow:hidden;z-index:950}
+.chat-header{background:var(--primary);color:#fff;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat-messages{padding:14px;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#fdf9fb;font-size:.9rem}
+.msg-bot{background:#fff;border:1px solid var(--border);padding:10px 12px;border-radius:14px 14px 4px 14px;align-self:flex-start;max-width:88%;line-height:1.4}
+.msg-user{background:var(--primary-light);color:var(--text);padding:9px 12px;border-radius:14px 14px 14px 4px;align-self:flex-end;max-width:85%}
+.chat-product-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:6px;display:flex;gap:8px;align-items:center}
+.chat-product-card img{width:50px;height:50px;border-radius:6px;object-fit:cover}
+.chat-input-row{display:flex;border-top:1px solid var(--border);padding:8px;background:#fff}
+.chat-input-row input{flex:1;border:none;outline:none;padding:6px 10px;font-size:.9rem}
+.chat-input-row button{background:var(--primary);color:#fff;border:none;padding:6px 14px;border-radius:14px;font-weight:600;cursor:pointer}
+.add-form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.add-form input,.add-form select{padding:8px;border:1px solid var(--border);border-radius:8px;font-size:.9rem}
+</style>
 </head>
 <body>
 <div class="admin-top-bar" id="admin-top-bar">
-    <span>🔓 מצב מנהלת פעיל:</span>
-    <input type="text" id="admin-coupon-text" placeholder="טקסט קופון עליון">
-    <input type="text" id="admin-coupon-code" placeholder="קוד קופון">
-    <button style="background:var(--primary); color:#fff;" onclick="saveCoupon()">שמור קופון</button>
-    <button style="background:#fff; color:#2b2628;" onclick="exitAdmin()">יציאה ממצב ניהול</button>
+<span>🔓 מצב מנהלת:</span>
+<input type="text" id="admin-coupon-text" placeholder="טקסט קופון עליון">
+<input type="text" id="admin-coupon-code" placeholder="קוד קופון">
+<button style="background:var(--primary);color:#fff" onclick="saveCoupon()">שמור קופון</button>
+<button style="background:#25D366;color:#fff" onclick="document.getElementById('add-modal').style.display='flex'">➕ הוספת מוצר חדש</button>
+<button style="background:#fff;color:#2b2628" onclick="exitAdmin()">יציאה ממצב ניהול</button>
 </div>
 <div class="coupon-bar">
-    <span id="coupon-text">🎟️ קופון חם לאלי אקספרס: IL2026 (הנחה בקנייה מעל 100 ₪)</span>
-    <button class="coupon-copy-btn" onclick="copyCoupon()">העתיקי קוד</button>
+<span id="coupon-text">🎟️ קופון חם לאלי אקספרס: IL2026 (הנחה בקנייה מעל 100 ₪)</span>
+<button class="coupon-copy-btn" onclick="copyCoupon()">העתיקי קוד</button>
 </div>
 <header>
-    <h1>Ali Chic ✨</h1>
-    <p>המציאות הכי שוות, דילים ומותגים מוסתרים לבנות</p>
-    <div class="header-actions">
-        <button class="header-pill" id="fav-filter-btn" onclick="toggleFavFilter()">❤️ המועדפים שלי (<span id="fav-count">0</span>)</button>
-        <a href="mailto:noa868624@https://gmail.com" class="header-pill">💌 צריכה עזרה / מחפשת פריט?</a>
-    </div>
+<h1>Ali Chic ✨</h1>
+<p>המציאות הכי שוות, דילים ומותגים מוסתרים לבנות</p>
+<div class="header-actions">
+<button class="header-pill" id="fav-filter-btn" onclick="toggleFavFilter()">❤️ המועדפים שלי (<span id="fav-count">0</span>)</button>
+<a href="mailto:noa868624@https://gmail.com" class="header-pill">💌 צריכה עזרה / מחפשת פריט?</a>
+</div>
 </header>
 <div class="filters-container">
-    <div class="filter-row" id="audience-filters">
-        <span class="filter-label">למי?</span>
-        <button class="filter-btn active" data-val="הכל">הכל</button>
-        <button class="filter-btn" data-val="נשים">נשים</button>
-        <button class="filter-btn" data-val="ילדות">ילדות</button>
-        <button class="filter-btn" data-val="תינוקות">תינוקות</button>
-    </div>
-    <div class="filter-row" id="category-filters">
-        <span class="filter-label">קטגוריה:</span>
-        <button class="filter-btn active" data-val="הכל">הכל</button>
-        <button class="filter-btn" data-val="מותגים מוסתרים">מותגים מוסתרים 🔥</button>
-        <button class="filter-btn" data-val="ביגוד">ביגוד</button>
-        <button class="filter-btn" data-val="הנעלה">הנעלה</button>
-        <button class="filter-btn" data-val="אקססוריז">אקססוריז</button>
-        <button class="filter-btn" data-val="גאדג'טים">גאדג'טים</button>
-    </div>
-    <div class="filter-row" id="subcategory-filters" style="display:none;"></div>
-    <div class="replica-notice" id="replica-notice">
-        <strong>✨ שימי לב לגבי מותגים מוסתרים:</strong> מדובר בפריטי רפליקה (חיקויים ברמה גבוהה). באלי אקספרס התמונה בדף המוצר מופיעה ללא לוגו מטעמי זכויות יוצרים — במציאות הפריט מגיע <strong>עם הלוגו והמיתוג המלא</strong> בדיוק כפי שרואים בתמונות כאן!
-    </div>
-    <div class="search-box">
-        <input type="text" id="search-input" placeholder="חפשי פריט או מותג (למשל: קרדיגן, UGG, Alo)...">
-    </div>
+<div class="filter-row" id="audience-filters">
+<span class="filter-label">למי?</span>
+<button class="filter-btn active" data-val="הכל">הכל</button>
+<button class="filter-btn" data-val="נשים">נשים</button>
+<button class="filter-btn" data-val="ילדות">ילדות</button>
+<button class="filter-btn" data-val="תינוקות">תינוקות</button>
 </div>
-<div class="products-grid" id="products-grid">
-    <div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">טוען מוצרים שווים... ✨</div>
+<div class="filter-row" id="category-filters">
+<span class="filter-label">קטגוריה:</span>
+<button class="filter-btn active" data-val="הכל">הכל</button>
+<button class="filter-btn" data-val="מותגים מוסתרים">מותגים מוסתרים 🔥</button>
+<button class="filter-btn" data-val="ביגוד">ביגוד</button>
+<button class="filter-btn" data-val="הנעלה">הנעלה</button>
+<button class="filter-btn" data-val="אקססוריז">אקססוריז</button>
+<button class="filter-btn" data-val="גאדג'טים">גאדג'טים</button>
 </div>
+<div class="filter-row" id="subcategory-filters" style="display:none"></div>
+<div class="replica-notice" id="replica-notice">
+<strong>✨ שימי לב לגבי מותגים מוסתרים:</strong> מדובר בפריטי רפליקה (חיקויים ברמה גבוהה). באלי אקספרס התמונה בדף המוצר מופיעה ללא לוגו מטעמי זכויות יוצרים — במציאות הפריט מגיע <strong>עם הלוגו והמיתוג המלא</strong> בדיוק כפי שרואים בתמונות כאן!
+</div>
+<div class="search-box">
+<input type="text" id="search-input" placeholder="חפשי פריט או מותג (למשל: קרדיגן, UGG, Alo)...">
+</div>
+</div>
+<div class="products-grid" id="products-grid"></div>
 <footer>
-    <p>* המחירים משוערים ועשויים להשתנות בהתאם למבצעי אלי אקספרס.</p>
-    <p style="margin-top:6px;">לכל שאלה או בקשת חיפוש פריט: <a href="mailto:noa868624@gmail.com" style="color:var(--primary);">noa868624@gmail.com</a></p>
-    <button class="admin-trigger" onclick="enterAdmin()">ניהול האתר (למנהלת בלבד 🔒)</button>
+<p>* המחירים משוערים ועשויים להשתנות בהתאם למבצעי אלי אקספרס.</p>
+<p style="margin-top:6px">לכל שאלה או בקשת חיפוש פריט: <a href="mailto:noa868624@gmail.com" style="color:var(--primary)">noa868624@gmail.com</a></p>
+<button class="admin-trigger" onclick="enterAdmin()">ניהול האתר (למנהלת בלבד 🔒)</button>
 </footer>
-<div class="modal-overlay" id="product-modal" onclick="if(event.target.id==='product-modal') this.style.display='none'">
-    <div class="modal-box">
-        <button class="modal-close" onclick="document.getElementById('product-modal').style.display='none'">✕</button>
-        <h3 id="modal-title" style="margin-top:5px; padding-left:35px;"></h3>
-לצפייה ורכישה באלי אקספרס 🛍️
-
-
-✨ מחפשת משהו? דברי איתי
-
-
-✨ עוזרת הסטייל של Ali Chic
-✕
-
-
-היי! אני עוזרת הסטייל של Ali Chic 💕
-כתבי לי מה את מחפשת (למשל: קרדיגן, UGG, שמלה, תינוקות) ואמצא לך מיד את הקישור!
-
+<div class="modal-overlay" id="product-modal" onclick="if(event.target.id==='product-modal')this.style.display='none'">
+<div class="modal-box">
+<button class="modal-close" onclick="document.getElementById('product-modal').style.display='none'">✕</button>
+<h3 id="modal-title" style="margin-top:5px;padding-left:35px"></h3>
+<p id="modal-meta" style="font-size:.85rem;color:var(--text-muted);margin-top:4px"></p>
+<img id="modal-main-img" class="gallery-main-img" src="" alt="">
+<div class="gallery-thumbs" id="modal-thumbs"></div>
+<p id="modal-notes" style="margin-top:12px;font-size:.92rem;background:#fff4f8;padding:10px;border-radius:10px"></p>
+<p id="modal-price" style="margin-top:10px;font-weight:700;color:var(--primary-dark)"></p>
+<a id="modal-buy-btn" href="#" target="_blank" rel="noopener" class="buy-btn" style="margin-top:12px">לצפייה ורכישה באלי אקספרס 🛍️</a>
+</div>
+</div>
+<div class="modal-overlay" id="add-modal" onclick="if(event.target.id==='add-modal')this.style.display='none'">
+<div class="modal-box">
+<button class="modal-close" onclick="document.getElementById('add-modal').style.display='none'">✕</button>
+<h3>➕ הוספת מוצר חדש לאתר</h3>
+<div class="add-form">
+<input type="text" id="new-name" placeholder="שם המוצר (למשל: מגפוני UGG פרווה)">
+<select id="new-aud"><option value="נשים">נשים</option><option value="ילדות">ילדות</option><option value="תינוקות">תינוקות</option></select>
+<select id="new-cat"><option value="ביגוד">ביגוד</option><option value="מותגים מוסתרים">מותגים מוסתרים</option><option value="הנעלה">הנעלה</option><option value="אקססוריז">אקססוריז</option><option value="גאדג'טים">גאדג'טים</option></select>
+<input type="text" id="new-sub" placeholder="תת קטגוריה / מותג (למשל: סריגים, UGG, Alo)">
+<input type="text" id="new-link" placeholder="קישור מאלי אקספרס (https://s.click...)">
+<input type="text" id="new-price" placeholder="מחיר משוער בש״ח (למשל: 40-50)">
+<input type="text" id="new-notes" placeholder="הערות / טיפ מידות (אופציונלי)">
+<button class="buy-btn" onclick="addNewProduct()">שמור והוסף מוצר לאתר ✨</button>
+</div>
+</div>
+</div>
+<button class="chat-fab" onclick="toggleChat()">✨ מחפשת משהו? דברי איתי</button>
+<div class="chat-window" id="chat-window">
+<div class="chat-header"><span>✨ עוזרת הסטייל של Ali Chic</span><button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer">✕</button></div>
+<div class="chat-messages" id="chat-messages"><div class="msg-bot">היי! אני עוזרת הסטייל של <strong>Ali Chic</strong> 💕<br>כתבי לי מה את מחפשת (למשל: <em>קרדיגן, UGG, שמלה, תינוקות</em>) ואמצא לך מיד את הקישור!</div></div>
+<div class="chat-input-row"><input type="text" id="chat-input" placeholder="הקלידי כאן..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">שלחי</button></div>
+</div>
 <script>
-const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSCmLV64rULq_YS6-7T-sUt6Ku2Yj_DEYx0ns-NW6jwm08tJm-CtM1UPill99mkG-DarNv3i9tRi2qZ/pub?output=csv";
 const ADMIN_PASSWORD = "AliChic#8624!";
-const PLACEHOLDER_IMG = "https://unsplash.com";
+const DEFAULT_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='400'><rect width='100%' height='100%' fill='%23ffe8f0'/><text x='50%' y='48%' font-size='54' text-anchor='middle'>🛍️</text><text x='50%' y='62%' font-family='Arial' font-size='20' fill='%23c9446e' text-anchor='middle'>Ali Chic ✨</text></svg>";
 
-let allProducts = [], isAdmin = false;
+const BASE_PRODUCTS = [
+  {
+    id: "1",
+    name: "קרדיגן מושלם עם כפתורי לב🥰",
+    audience: "נשים",
+    category: "ביגוד",
+    subCategory: "סריגים",
+    link: "https://aliexpress.com",
+    price: "40-50 ₪",
+    notes: "קרדיגן איכותי ב-3 צבעים מעלפים😍"
+  }
+];
+
+let extraProducts = JSON.parse(localStorage.getItem("alichic_extra") || "[]");
+let allProducts = [...extraProducts, ...BASE_PRODUCTS];
+let isAdmin = false;
 let savedImages = JSON.parse(localStorage.getItem("alichic_images") || "{}");
 let hiddenIds = JSON.parse(localStorage.getItem("alichic_hidden") || "[]");
 let favorites = JSON.parse(localStorage.getItem("alichic_favs") || "[]");
@@ -183,33 +182,14 @@ let currentCouponCode = localStorage.getItem("alichic_coupon_code") || "IL2026";
 let currentCouponText = localStorage.getItem("alichic_coupon_text") || "🎟️ קופון חם לאלי אקספרס: IL2026 (הנחה בקנייה מעל 100 ₪)";
 let selectedAudience = "הכל", selectedCategory = "הכל", selectedSubCategory = "הכל", onlyFavorites = false, searchQuery = "";
 
-async function init() {
+function init() {
     document.getElementById("coupon-text").innerHTML = currentCouponText;
     updateFavCount();
-    try {
-        const res = await fetch(GOOGLE_SHEET_CSV_URL);
-        const text = await res.text();
-        allProducts = parseCSV(text);
-    } catch (e) { console.error(e); }
     setupFilters();
     renderProducts();
 }
 
-function parseCSV(csvText) {
-    const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== "");
-    const items = [];
-    for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
-        if (cols.length >= 7) {
-            let p = cols[7] || "";
-            if (p && !p.includes("₪")) p += " ₪";
-            items.push({ id: cols[0] || String(i), name: cols[1] || "", audience: cols[2] || "", category: cols[3] || "", subCategory: cols[4] || "", link: cols[5] || "https://aliexpress.com", inStock: cols[6] || "כן", price: p, notes: cols[8] || "" });
-        }
-    }
-    return items;
-}
-
-function getImgs(id) { return savedImages[id] && savedImages[id].length > 0 ? savedImages[id] : [PLACEHOLDER_IMG]; }
+function getImgs(id) { return savedImages[id] && savedImages[id].length > 0 ? savedImages[id] : [DEFAULT_IMG]; }
 
 function setupFilters() {
     document.querySelectorAll("#audience-filters .filter-btn").forEach(b => b.onclick = () => {
@@ -228,7 +208,7 @@ function setupFilters() {
 function updateSubs() {
     const sc = document.getElementById("subcategory-filters");
     if (selectedCategory === "הכל") { sc.style.display = "none"; return; }
-    const subs = [...new Set(allProducts.filter(p => p.inStock === "כן" && !hiddenIds.includes(p.id) && p.category === selectedCategory && p.subCategory).map(p => p.subCategory))];
+    const subs = [...new Set(allProducts.filter(p => !hiddenIds.includes(p.id) && p.category === selectedCategory && p.subCategory).map(p => p.subCategory))];
     if (!subs.length) { sc.style.display = "none"; return; }
     sc.innerHTML = `<span class="filter-label">סוג / מותג:</span><button class="filter-btn active" data-val="הכל">הכל</button>` + subs.map(s => `<button class="filter-btn" data-val="${s}">${s}</button>`).join("");
     sc.style.display = "flex";
@@ -241,7 +221,7 @@ function updateSubs() {
 function renderProducts() {
     const grid = document.getElementById("products-grid");
     const list = allProducts.filter(p => {
-        if (p.inStock !== "כן" || hiddenIds.includes(p.id)) return false;
+        if (hiddenIds.includes(p.id)) return false;
         if (onlyFavorites && !favorites.includes(p.id)) return false;
         if (selectedAudience !== "הכל" && p.audience !== selectedAudience) return false;
         if (selectedCategory !== "הכל" && p.category !== selectedCategory) return false;
@@ -250,14 +230,14 @@ function renderProducts() {
         return true;
     });
 
-    if (!list.length) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">לא נמצאו פריטים תואמים כרגע ✨</div>`; return; }
+    if (!list.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">לא נמצאו פריטים תואמים כרגע ✨</div>`; return; }
 
     grid.innerHTML = list.map(p => {
         const imgs = getImgs(p.id), isFav = favorites.includes(p.id);
         const share = encodeURIComponent("תראי איזה פריט שווה מצאתי ב-Ali Chic: " + p.name + " - " + window.location.href);
         const safeName = p.name.replace(/'/g, "");
-        const adminHtml = isAdmin ? `<div class="admin-card-controls"><label class="admin-upload-label">📸 העלי / החליפי תמונות<input type="file" accept="image/*" multiple style="display:none;" onchange="uploadImgs(event, '${p.id}')"></label><button class="admin-del-btn" onclick="hideItem('${p.id}', '${safeName}')">🗑️ הסר מוצר</button></div>` : "";
-        return `<div class="product-card"><div class="product-img-wrap" onclick="openModal('${p.id}')"><span class="badge-sub">${p.subCategory || p.category}</span><button class="fav-btn" onclick="event.stopPropagation(); toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button><img src="${imgs[0]}" alt="${p.name}" loading="lazy">${imgs.length > 1 ? `<span class="more-photos-tag">📸 +${imgs.length - 1} תמונות</span>` : ''}</div><div class="product-info"><div><div class="product-meta">${p.audience} • ${p.category}</div><div class="product-title" onclick="openModal('${p.id}')">${p.name}</div>${p.price ? `<div class="product-price">מחיר משוער: ${p.price}</div>` : ''}</div><div class="card-actions"><a href="${p.link}" target="_blank" rel="noopener" class="buy-btn">לצפייה באלי אקספרס 🛍️</a><div class="share-row"><a href="https://wa.me{share}" target="_blank" class="share-btn">שתפי בוואטסאפ</a><button class="share-btn" onclick="copyShare('${safeName}')">העתיקי ל-Google Chat</button></div>${adminHtml}</div></div></div>`;
+        const adminHtml = isAdmin ? `<div class="admin-card-controls"><label class="admin-upload-label">📸 העלי / החליפי תמונות<input type="file" accept="image/*" multiple style="display:none" onchange="uploadImgs(event,'${p.id}')"></label><button class="admin-del-btn" onclick="hideItem('${p.id}','${safeName}')">🗑️ הסר מוצר</button></div>` : "";
+        return `<div class="product-card"><div class="product-img-wrap" onclick="openModal('${p.id}')"><span class="badge-sub">${p.subCategory || p.category}</span><button class="fav-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button><img src="${imgs[0]}" alt="${p.name}">${imgs.length > 1 ? `<span class="more-photos-tag">📸 +${imgs.length - 1} תמונות</span>` : ''}</div><div class="product-info"><div><div class="product-meta">${p.audience} • ${p.category}</div><div class="product-title" onclick="openModal('${p.id}')">${p.name}</div>${p.price ? `<div class="product-price">מחיר משוער: ${p.price}</div>` : ''}</div><div class="card-actions"><a href="${p.link}" target="_blank" rel="noopener" class="buy-btn">לצפייה באלי אקספרס 🛍️</a><div class="share-row"><a href="https://wa.me{share}" target="_blank" class="share-btn">שתפי בוואטסאפ</a><button class="share-btn" onclick="copyShare('${safeName}')">העתיקי ל-Google Chat</button></div>${adminHtml}</div></div></div>`;
     }).join("");
 }
 
@@ -281,7 +261,7 @@ function openModal(id) {
     if (p.notes) { ne.style.display = "block"; ne.innerText = "💡 " + p.notes; } else ne.style.display = "none";
     document.getElementById("modal-price").innerText = p.price ? `מחיר משוער: ${p.price}` : "";
     document.getElementById("modal-buy-btn").href = p.link;
-    document.getElementById("modal-thumbs").innerHTML = imgs.length > 1 ? imgs.map((s, i) => `<img src="${s}" class="${i===0?'active':''}" onclick="document.getElementById('modal-main-img').src='${s}'">`).join("") : "";
+    document.getElementById("modal-thumbs").innerHTML = imgs.length > 1 ? imgs.map((s, i) => `<img src="${s}" onclick="document.getElementById('modal-main-img').src='${s}'">`).join("") : "";
     document.getElementById("product-modal").style.display = "flex";
 }
 
@@ -291,40 +271,53 @@ function sendChat() {
     const msgs = document.getElementById("chat-messages");
     msgs.innerHTML += `<div class="msg-user">${q}</div>`; inp.value = "";
     const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
-    const m = allProducts.filter(p => p.inStock === "כן" && !hiddenIds.includes(p.id) && words.some(w => `${p.name} ${p.audience} ${p.category} ${p.subCategory} ${p.notes}`.toLowerCase().includes(w)));
+    const m = allProducts.filter(p => !hiddenIds.includes(p.id) && words.some(w => `${p.name} ${p.audience} ${p.category} ${p.subCategory} ${p.notes}`.toLowerCase().includes(w)));
     setTimeout(() => {
         if (m.length) {
-            msgs.innerHTML += `<div class="msg-bot">מצאתי לך ${m.length} פריטים שמתאימים בול! ✨` + m.slice(0,3).map(x => `<div class="chat-product-card"><img src="${getImgs(x.id)[0]}"><div><b>${x.name}</b><br><a href="${x.link}" target="_blank" style="color:var(--primary);font-weight:700;">לקישור האישי 🛍️</a></div></div>`).join("") + `</div>`;
+            msgs.innerHTML += `<div class="msg-bot">מצאתי לך ${m.length} פריטים שמתאימים בול! ✨` + m.slice(0,3).map(x => `<div class="chat-product-card"><img src="${getImgs(x.id)[0]}"><div><b>${x.name}</b><br><a href="${x.link}" target="_blank" style="color:var(--primary);font-weight:700">לקישור האישי 🛍️</a></div></div>`).join("") + `</div>`;
         } else {
-            msgs.innerHTML += `<div class="msg-bot">לא מצאתי כרגע התאמה מדויקת 🥺 שלחי מייל לנועה והיא תחפש לך!<br><a href="mailto:noa868624@https://gmail.com{encodeURIComponent('בקשת חיפוש - '+q)}" style="display:inline-block;margin-top:6px;background:var(--primary);color:#fff;padding:5px 10px;border-radius:8px;text-decoration:none;font-size:0.82rem;">💌 שלחי מייל לנועה</a></div>`;
+            msgs.innerHTML += `<div class="msg-bot">לא מצאתי כרגע התאמה מדויקת 🥺 שלחי מייל לנועה והיא תחפש לך!<br><a href="mailto:noa868624@https://gmail.com{encodeURIComponent('בקשת חיפוש - '+q)}" style="display:inline-block;margin-top:6px;background:var(--primary);color:#fff;padding:5px 10px;border-radius:8px;text-decoration:none;font-size:.82rem">💌 שלחי מייל לנועה</a></div>`;
         }
         msgs.scrollTop = msgs.scrollHeight;
-    }, 300);
+    }, 250);
 }
 
 function enterAdmin() {
     if (prompt("הכניסי סיסמת מנהלת:") !== ADMIN_PASSWORD) { alert("סיסמה שגויה 🔒"); return; }
     isAdmin = true;
-document.getElementById("admin-top-bar").style.display = "flex";
-document.getElementById("admin-coupon-text").value = currentCouponText;
-document.getElementById("admin-coupon-code").value = currentCouponCode;
-renderProducts();
-window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("admin-top-bar").style.display = "flex";
+    document.getElementById("admin-coupon-text").value = currentCouponText;
+    document.getElementById("admin-coupon-code").value = currentCouponCode;
+    renderProducts();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function exitAdmin() { isAdmin = false; document.getElementById("admin-top-bar").style.display = "none"; renderProducts(); }
 function saveCoupon() {
-currentCouponText = document.getElementById("admin-coupon-text").value;
+    currentCouponText = document.getElementById("admin-coupon-text").value;
 currentCouponCode = document.getElementById("admin-coupon-code").value;
 localStorage.setItem("alichic_coupon_text", currentCouponText);
 localStorage.setItem("alichic_coupon_code", currentCouponCode);
 document.getElementById("coupon-text").innerHTML = currentCouponText;
 alert("הקופון עודכן! ✨");
 }
+function addNewProduct() {
+const name = document.getElementById("new-name").value.trim();
+const link = document.getElementById("new-link").value.trim();
+if (!name || !link) { alert("חובה למלא שם מוצר וקישור מאלי אקספרס!"); return; }
+let price = document.getElementById("new-price").value.trim();
+if (price && !price.includes("₪")) price += " ₪";
+const item = { id: "p_" + Date.now(), name, audience: document.getElementById("new-aud").value, category: document.getElementById("new-cat").value, subCategory: document.getElementById("new-sub").value.trim(), link, price, notes: document.getElementById("new-notes").value.trim() };
+extraProducts.unshift(item);
+localStorage.setItem("alichic_extra", JSON.stringify(extraProducts));
+allProducts = [...extraProducts, ...BASE_PRODUCTS];
+document.getElementById("add-modal").style.display = "none";
+renderProducts();
+alert("המוצר התווסף! עכשיו תוכלי להעלות לו תמונות ישר מהכרטיסייה 📸");
+}
 function hideItem(id, name) {
 if (!confirm("להסיר את " + name + "?")) return;
 hiddenIds.push(id); localStorage.setItem("alichic_hidden", JSON.stringify(hiddenIds));
-navigator.clipboard.writeText(name); renderProducts();
-alert("הוסר! שם המוצר (" + name + ") הועתק ללוח — כדי למחוק לצמיתות, עשי Ctrl+F ב-Google Sheets, הדביקי ושני ל-לא.");
+renderProducts();
 }
 async function uploadImgs(e, id) {
 const files = Array.from(e.target.files); if (!files.length) return;
