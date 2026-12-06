@@ -294,39 +294,43 @@ function enterAdmin() {
 function exitAdmin() { isAdmin = false; document.getElementById("admin-top-bar").style.display = "none"; renderProducts(); }
 function saveCoupon() {
     currentCouponText = document.getElementById("admin-coupon-text").value;
-currentCouponCode = document.getElementById("admin-coupon-code").value;
-localStorage.setItem("alichic_coupon_text", currentCouponText);
-localStorage.setItem("alichic_coupon_code", currentCouponCode);
-document.getElementById("coupon-text").innerHTML = currentCouponText;
-alert("הקופון עודכן! ✨");
+    currentCouponCode = document.getElementById("admin-coupon-code").value;
+    localStorage.setItem("alichic_coupon_text", currentCouponText);
+    localStorage.setItem("alichic_coupon_code", currentCouponCode);
+    document.getElementById("coupon-text").innerHTML = currentCouponText;
+    alert("הקופון עודכן! ✨");
 }
 function addNewProduct() {
-const name = document.getElementById("new-name").value.trim();
-const link = document.getElementById("new-link").value.trim();
-if (!name || !link) { alert("חובה למלא שם מוצר וקישור מאלי אקספרס!"); return; }
-let price = document.getElementById("new-price").value.trim();
-if (price && !price.includes("₪")) price += " ₪";
-const item = { id: "p_" + Date.now(), name, audience: document.getElementById("new-aud").value, category: document.getElementById("new-cat").value, subCategory: document.getElementById("new-sub").value.trim(), link, price, notes: document.getElementById("new-notes").value.trim() };
-extraProducts.unshift(item);
-localStorage.setItem("alichic_extra", JSON.stringify(extraProducts));
-allProducts = [...extraProducts, ...BASE_PRODUCTS];
-document.getElementById("add-modal").style.display = "none";
-renderProducts();
-alert("המוצר התווסף! עכשיו תוכלי להעלות לו תמונות ישר מהכרטיסייה 📸");
+    const name = document.getElementById("new-name").value.trim();
+    const link = document.getElementById("new-link").value.trim();
+    if (!name || !link) { alert("חובה למלא שם מוצר וקישור מאלי אקספרס!"); return; }
+    let price = document.getElementById("new-price").value.trim();
+    if (price && !price.includes("₪")) price += " ₪";
+    const item = { id: "p_" + Date.now(), name, audience: document.getElementById("new-aud").value, category: document.getElementById("new-cat").value, subCategory: document.getElementById("new-sub").value.trim(), link, price, notes: document.getElementById("new-notes").value.trim() };
+    extraProducts.unshift(item);
+    localStorage.setItem("alichic_extra", JSON.stringify(extraProducts));
+    allProducts = [...extraProducts, ...BASE_PRODUCTS];
+    document.getElementById("add-modal").style.display = "none";
+    renderProducts();
+    alert("המוצר התווסף! עכשיו תוכלי להעלות לו תמונות ישר מהכרטיסייה 📸");
 }
 function hideItem(id, name) {
-if (!confirm("להסיר את " + name + "?")) return;
-hiddenIds.push(id); localStorage.setItem("alichic_hidden", JSON.stringify(hiddenIds));
-renderProducts();
+    if (!confirm("להסיר את " + name + "?")) return;
+    hiddenIds.push(id); localStorage.setItem("alichic_hidden", JSON.stringify(hiddenIds));
+    renderProducts();
 }
 async function uploadImgs(e, id) {
-const files = Array.from(e.target.files); if (!files.length) return;
-const urls = [];
-for (const f of files) {
-const b64 = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
-urls.push(b64);
+    const files = Array.from(e.target.files); if (!files.length) return;
+    const urls = [];
+    for (const f of files) {
+        const b64 = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
+        urls.push(b64);
+    }
+    savedImages[id] = urls; localStorage.setItem("alichic_images", JSON.stringify(savedImages));
+    renderProducts(); alert("התמונות עלו בהצלחה! 🎉");
 }
-savedImages[id] = urls; localStorage.setItem("alichic_images", JSON.stringify(savedImages));
-renderProducts(); alert("התמונות עלו בהצלחה! 🎉");
-}
+
 init();
+</script>
+</body>
+</html>
