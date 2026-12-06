@@ -175,13 +175,11 @@
 שלחי
 ---
 <script>
-const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSCmLV64rULq_YS6-7T-sUt6Ku2Yj_DEYx0ns-NW6jwm08tJm-CtM1UPill99mkG-DarNv3i9tRi2qZ/pub?output=csv"
-
+const GOOGLE_SHEET_CSV_URL = "https://google.com";
 const ADMIN_PASSWORD = "AliChic#8624!";
 const PLACEHOLDER_IMG = "https://unsplash.com";
 
-let allProducts = [];
-let isAdmin = false;
+let allProducts = [], isAdmin = false;
 let savedImages = JSON.parse(localStorage.getItem("alichic_images") || "{}");
 let hiddenIds = JSON.parse(localStorage.getItem("alichic_hidden") || "[]");
 let favorites = JSON.parse(localStorage.getItem("alichic_favs") || "[]");
@@ -260,7 +258,7 @@ function renderProducts() {
 
     grid.innerHTML = list.map(p => {
         const imgs = getImgs(p.id), isFav = favorites.includes(p.id);
-        const share = encodeURIComponent(`תראי איזה פריט שווה מצאתי ב-Ali Chic ✨: ${p.name} - ${window.location.href}`);
+        const share = encodeURIComponent("תראי איזה פריט שווה מצאתי ב-Ali Chic: " + p.name + " - " + window.location.href);
         const safeName = p.name.replace(/'/g, "");
         const adminHtml = isAdmin ? `<div class="admin-card-controls"><label class="admin-upload-label">📸 העלי / החליפי תמונות<input type="file" accept="image/*" multiple style="display:none;" onchange="uploadImgs(event, '${p.id}')"></label><button class="admin-del-btn" onclick="hideItem('${p.id}', '${safeName}')">🗑️ הסר מוצר</button></div>` : "";
         return `<div class="product-card"><div class="product-img-wrap" onclick="openModal('${p.id}')"><span class="badge-sub">${p.subCategory || p.category}</span><button class="fav-btn" onclick="event.stopPropagation(); toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button><img src="${imgs[0]}" alt="${p.name}" loading="lazy">${imgs.length > 1 ? `<span class="more-photos-tag">📸 +${imgs.length - 1} תמונות</span>` : ''}</div><div class="product-info"><div><div class="product-meta">${p.audience} • ${p.category}</div><div class="product-title" onclick="openModal('${p.id}')">${p.name}</div>${p.price ? `<div class="product-price">מחיר משוער: ${p.price}</div>` : ''}</div><div class="card-actions"><a href="${p.link}" target="_blank" rel="noopener" class="buy-btn">לצפייה באלי אקספרס 🛍️</a><div class="share-row"><a href="https://wa.me{share}" target="_blank" class="share-btn">שתפי בוואטסאפ</a><button class="share-btn" onclick="copyShare('${safeName}')">העתיקי ל-Google Chat</button></div>${adminHtml}</div></div></div>`;
@@ -274,7 +272,7 @@ function toggleFav(id) {
 }
 function updateFavCount() { document.getElementById("fav-count").innerText = favorites.length; }
 function toggleFavFilter() { onlyFavorites = !onlyFavorites; document.getElementById("fav-filter-btn").classList.toggle("active", onlyFavorites); renderProducts(); }
-function copyShare(n) { navigator.clipboard.writeText(`מציאה שווה מ-Ali Chic ✨: ${n} - ${window.location.href}`); alert("הועתק! הדביקי ב-Google Chat 💬"); }
+function copyShare(n) { navigator.clipboard.writeText("מציאה שווה מ-Ali Chic: " + n + " - " + window.location.href); alert("הועתק! הדביקי ב-Google Chat 💬"); }
 function copyCoupon() { navigator.clipboard.writeText(currentCouponCode); alert("קוד הקופון " + currentCouponCode + " הועתק! 🎟️"); }
 
 function openModal(id) {
@@ -311,7 +309,6 @@ function sendChat() {
 function enterAdmin() {
     if (prompt("הכניסי סיסמת מנהלת:") !== ADMIN_PASSWORD) { alert("סיסמה שגויה 🔒"); return; }
     isAdmin = true;
-השתמשי בקוד בזהירות.
 document.getElementById("admin-top-bar").style.display = "flex";
 document.getElementById("admin-coupon-text").value = currentCouponText;
 document.getElementById("admin-coupon-code").value = currentCouponCode;
@@ -328,10 +325,10 @@ document.getElementById("coupon-text").innerHTML = currentCouponText;
 alert("הקופון עודכן! ✨");
 }
 function hideItem(id, name) {
-if (!confirm(להסיר את "${name}"?)) return;
+if (!confirm("להסיר את " + name + "?")) return;
 hiddenIds.push(id); localStorage.setItem("alichic_hidden", JSON.stringify(hiddenIds));
 navigator.clipboard.writeText(name); renderProducts();
-alert(הוסר! שם המוצר ("${name}") הועתק ללוח — כדי למחוק לצמיתות, עשי Ctrl+F ב-Google Sheets, הדביקי ושני ל-"לא".);
+alert("הוסר! שם המוצר (" + name + ") הועתק ללוח — כדי למחוק לצמיתות, עשי Ctrl+F ב-Google Sheets, הדביקי ושני ל-לא.");
 }
 async function uploadImgs(e, id) {
 const files = Array.from(e.target.files); if (!files.length) return;
